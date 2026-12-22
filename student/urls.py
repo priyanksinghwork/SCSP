@@ -21,3 +21,31 @@ urlpatterns = [
     path('admin/', admin.site.urls),
     path('',include("portal.urls")),
 ]
+
+from django.contrib import admin
+from django.urls import path, include
+from django.http import HttpResponse
+from django.core.management import call_command
+from django.contrib.auth import get_user_model
+
+
+def setup_db(request):
+    try:
+        call_command('migrate', interactive=False)
+        try:
+            call_command('loaddata', 'data.json')
+        except Exception:
+            pass
+        User = get_user_model()
+        if not User.objects.filter(username='admin').exists():
+            User.objects.create_superuser('admin', 'admin@example.com', 'admin123')
+        return HttpResponse("Success: Database tables aur admin user ban gaya hai!")
+    except Exception as e:
+        return HttpResponse(f"Error: {str(e)}", status=500)
+
+
+urlpatterns = [
+    path('admin/', admin.site.urls),
+    path('setup-db-now/', setup_db),
+    path('', include("portal.urls")),
+]
