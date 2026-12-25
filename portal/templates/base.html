@@ -18,179 +18,215 @@
     <title>Portal</title>
 
     <style>
-        * {
-            box-sizing: border-box;
-        }
+      /* ===== RESPONSIVE LAYOUT FIX ===== */
 
-        html, body {
-            width: 100%;
-            min-height: 100%;
-            margin: 0;
-            overflow-x: hidden;
-        }
+* {
+    box-sizing: border-box;
+}
 
-        .main {
-            width: 100%;
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-        }
+html, body {
+    width: 100%;
+    min-height: 100%;
+    margin: 0;
+    overflow-x: hidden !important;
+}
 
-        .upper-nav {
-            width: 100%;
-            min-height: 70px;
-            display: flex;
-            align-items: center;
-            padding: 10px 20px;
-        }
+.main {
+    width: 100%;
+    min-height: 100vh;
+}
 
-        .upper-nav img {
-            max-width: 100%;
-            max-height: 55px;
-            object-fit: contain;
-        }
+.upper-nav {
+    width: 100%;
+    height: 70px;
+    display: flex;
+    align-items: center;
+    padding: 10px 15px;
+}
 
-        .hero {
-            display: flex;
-            flex: 1;
-            min-height: 0;
-            width: 100%;
-            position: relative;
-        }
+.upper-nav img {
+    max-width: 160px;
+    max-height: 55px;
+    object-fit: contain;
+}
 
-        .left-nav {
-            width: 250px;
-            min-width: 250px;
-            min-height: calc(100vh - 70px);
-            transition: all 0.3s ease;
-            overflow-y: auto;
-        }
+.hero {
+    display: flex;
+    width: 100%;
+    min-height: calc(100vh - 70px);
+    position: relative;
+}
 
-        .ul {
-            width: 100%;
-            padding: 10px;
-        }
+/* Sidebar */
 
-        .libtn {
-            list-style: none;
-            width: 100%;
-        }
+.left-nav {
+    width: 250px;
+    min-width: 250px;
+    transition: 0.3s ease;
+    overflow-y: auto;
+}
 
-        .at {
-            display: block;
-            width: 100%;
-            padding: 12px 15px;
-            text-decoration: none;
-            overflow-wrap: break-word;
-        }
+.ul {
+    width: 100%;
+}
 
-        .logout {
-            display: block;
-            padding: 12px 15px;
-        }
+.libtn {
+    list-style: none;
+    width: 100%;
+}
 
-        .sidebar-toggle {
-            display: block;
-            cursor: pointer;
-            margin: 10px;
-        }
+.at {
+    display: block;
+    width: 100%;
+    overflow-wrap: break-word;
+}
 
-        .right-div {
-            flex: 1;
-            min-width: 0;
-            min-height: calc(100vh - 70px);
-            overflow-y: auto;
-            overflow-x: hidden;
-            padding: 20px;
-        }
+.sidebar-toggle {
+    cursor: pointer;
+}
 
-        /* Desktop collapsed sidebar */
-        body.sidebar-collapsed .left-nav {
-            width: 70px;
-            min-width: 70px;
-            overflow: hidden;
-        }
+/* Content */
 
-        body.sidebar-collapsed .at,
-        body.sidebar-collapsed .logout {
-            font-size: 0;
-            padding: 12px 5px;
-        }
+.right-div {
+    flex: 1;
+    width: 0;
+    min-width: 0;
+    min-height: calc(100vh - 70px);
+    overflow-y: auto;
+    overflow-x: auto;
+    padding: 15px;
+}
 
-        /* Tablet */
-        @media (max-width: 991px) {
-            .left-nav {
-                width: 220px;
-                min-width: 220px;
-            }
+/* Desktop sidebar collapse */
 
-            .right-div {
-                padding: 15px;
-            }
-        }
+body.sidebar-collapsed .left-nav {
+    width: 70px;
+    min-width: 70px;
+    overflow: hidden;
+}
 
-        /* Mobile */
-        @media (max-width: 767px) {
-            .upper-nav {
-                min-height: 60px;
-                padding: 8px 12px;
-            }
+/* ===== TABLET ===== */
 
-            .upper-nav img {
-                max-height: 45px;
-            }
+@media screen and (max-width: 991px) {
 
-            .hero {
-                min-height: calc(100vh - 60px);
-            }
+    .left-nav {
+        width: 220px;
+        min-width: 220px;
+    }
 
-            .left-nav {
-                position: fixed;
-                top: 60px;
-                left: 0;
-                bottom: 0;
-                z-index: 1000;
-                width: 250px;
-                min-width: 250px;
-                min-height: auto;
-                transform: translateX(0);
-                transition: transform 0.3s ease;
-            }
+    .right-div {
+        padding: 12px;
+    }
 
-            body.sidebar-collapsed .left-nav {
-                width: 250px;
-                min-width: 250px;
-                transform: translateX(-100%);
-            }
+}
 
-            body.sidebar-collapsed .at,
-            body.sidebar-collapsed .logout {
-                font-size: inherit;
-                padding: 12px 15px;
-            }
+/* ===== MOBILE ===== */
 
-            .right-div {
-                width: 100%;
-                min-height: calc(100vh - 60px);
-                padding: 15px;
-                transition: all 0.3s ease;
-            }
+@media screen and (max-width: 767px) {
 
-            .sidebar-toggle {
-                position: relative;
-                z-index: 1001;
-            }
-        }
+    .upper-nav {
+        height: 60px;
+        padding: 8px 12px;
+    }
 
-        @media (max-width: 480px) {
-            .right-div {
-                padding: 10px;
-            }
+    .upper-nav img {
+        max-height: 45px;
+    }
 
-            .upper-nav {
-                padding: 8px 10px;
-            }
-        }
+    .hero {
+        display: block;
+        width: 100%;
+        min-height: calc(100vh - 60px);
+    }
+
+    .left-nav {
+        position: fixed;
+        top: 60px;
+        left: 0;
+        bottom: 0;
+
+        width: 260px !important;
+        min-width: 260px !important;
+
+        height: calc(100dvh - 60px);
+        z-index: 9999;
+
+        transform: translateX(0);
+        transition: transform 0.3s ease;
+
+        overflow-y: auto;
+    }
+
+    body.sidebar-collapsed .left-nav {
+        transform: translateX(-100%);
+    }
+
+    body.sidebar-collapsed .at,
+    body.sidebar-collapsed .logout {
+        font-size: inherit;
+        padding: 12px 15px;
+    }
+
+    body.sidebar-collapsed .left-nav {
+        overflow-y: auto;
+    }
+
+    .sidebar-toggle {
+        display: block;
+        margin: 10px;
+        position: relative;
+        z-index: 10000;
+    }
+
+    .right-div {
+        display: block;
+        width: 100% !important;
+        min-width: 0;
+        min-height: calc(100dvh - 60px);
+
+        padding: 12px;
+
+        overflow-x: auto;
+        overflow-y: auto;
+    }
+
+    /* Responsive images */
+
+    .right-div img {
+        max-width: 100%;
+        height: auto;
+    }
+
+    /* Responsive forms */
+
+    .right-div input,
+    .right-div select,
+    .right-div textarea {
+        max-width: 100%;
+    }
+
+    /* Responsive tables */
+
+    .right-div table {
+        min-width: 600px;
+    }
+
+}
+
+/* Small mobile */
+
+@media screen and (max-width: 480px) {
+
+    .right-div {
+        padding: 10px;
+    }
+
+    .upper-nav {
+        padding: 8px 10px;
+    }
+
+}
+
     </style>
 </head>
 
@@ -271,55 +307,64 @@
 <script>
     $(document).ready(function () {
 
-        $(".libtn").click(function () {
-            $(".libtn").removeClass("active");
-            $(this).addClass("active");
-        });
+    const body = document.body;
+    const toggle = document.getElementById("sidebarToggle");
 
-        const body = document.body;
-        const toggle = document.getElementById("sidebarToggle");
+    const mobile = window.matchMedia("(max-width: 767px)");
 
-        const isMobile = window.matchMedia("(max-width: 767px)");
+    function setSidebar() {
 
-        const savedState = localStorage.getItem("sidebarCollapsed");
+        let collapsed;
 
-        let collapsed = isMobile.matches
-            ? true
-            : savedState === "true";
-
-        function setCollapsed(value) {
-
-            collapsed = value;
-
-            body.classList.toggle("sidebar-collapsed", value);
-
-            toggle.setAttribute(
-                "aria-expanded",
-                String(!value)
-            );
-
-            if (!isMobile.matches) {
-                localStorage.setItem("sidebarCollapsed", value);
-            }
+        if (mobile.matches) {
+            collapsed = true;
+        } else {
+            collapsed =
+                localStorage.getItem("sidebarCollapsed") === "true";
         }
 
-        setCollapsed(collapsed);
+        body.classList.toggle("sidebar-collapsed", collapsed);
 
-        toggle.addEventListener("click", function () {
-            setCollapsed(!collapsed);
-        });
+        toggle.setAttribute(
+            "aria-expanded",
+            String(!collapsed)
+        );
+    }
 
-        isMobile.addEventListener("change", function (event) {
-            if (event.matches) {
-                setCollapsed(true);
-            } else {
-                setCollapsed(
-                    localStorage.getItem("sidebarCollapsed") === "true"
-                );
-            }
-        });
+    setSidebar();
+
+    toggle.addEventListener("click", function () {
+
+        const collapsed =
+            body.classList.toggle("sidebar-collapsed");
+
+        toggle.setAttribute(
+            "aria-expanded",
+            String(!collapsed)
+        );
+
+        if (!mobile.matches) {
+            localStorage.setItem(
+                "sidebarCollapsed",
+                collapsed
+            );
+        }
 
     });
+
+    mobile.addEventListener("change", setSidebar);
+
+    $(".libtn").click(function () {
+        $(".libtn").removeClass("active");
+        $(this).addClass("active");
+
+        if (mobile.matches) {
+            body.classList.add("sidebar-collapsed");
+        }
+    });
+
+});
+
 </script>
 
 </body>
