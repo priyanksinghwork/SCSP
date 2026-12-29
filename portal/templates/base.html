@@ -1,404 +1,139 @@
 {% load static %}
-<!DOCTYPE html>
 <html lang="en">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
 
-    <!-- Bootstrap -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
 
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-
-    <!-- Existing CSS -->
     <link rel="stylesheet" href="{% static 'index.css' %}">
-
     <title>Portal</title>
-
-    <style>
-        /* ===== RESPONSIVE LAYOUT FIX ===== */
-
-        * {
-            box-sizing: border-box;
-        }
-
-        html,
-        body {
-            width: 100%;
-            min-height: 100%;
-            margin: 0;
-            overflow-x: hidden !important;
-        }
-
-        .main {
-            width: 100%;
-            min-height: 100vh;
-        }
-
-        .upper-nav {
-            width: 100%;
-            height: 70px;
-            display: flex;
-            align-items: center;
-            padding: 10px 15px;
-        }
-
-        .upper-nav img {
-            max-width: 160px;
-            max-height: 55px;
-            object-fit: contain;
-        }
-
-        .hero {
-            display: flex;
-            width: 100%;
-            min-height: calc(100vh - 70px);
-            position: relative;
-        }
-
-        /* Sidebar */
-
-        .left-nav {
-            width: 250px;
-            min-width: 250px;
-            transition: 0.3s ease;
-            overflow-y: auto;
-        }
-
-        .ul {
-            width: 100%;
-        }
-
-        .libtn {
-            list-style: none;
-            width: 100%;
-        }
-
-        .at {
-            display: block;
-            width: 100%;
-            overflow-wrap: break-word;
-        }
-
-        .sidebar-toggle {
-            cursor: pointer;
-        }
-
-        /* Sidebar Toggle Button */
-
-        .sidebar-toggle {
-            display: block;
-            cursor: pointer;
-            position: relative;
-            z-index: 10001;
-        }
-
-        /* Mobile Toggle Button */
-
-        @media screen and (max-width: 767px) {
-
-            .sidebar-toggle {
-                position: fixed !important;
-                top: 68px;
-                left: 10px;
-                z-index: 10001;
-
-                display: block !important;
-                visibility: visible !important;
-                opacity: 1 !important;
-            }
-
-            .left-nav {
-                padding-top: 45px;
-            }
-
-        }
-
-        /* Content */
-
-        .right-div {
-            flex: 1;
-            width: 0;
-            min-width: 0;
-            min-height: calc(100vh - 70px);
-            overflow-y: auto;
-            overflow-x: auto;
-            padding: 15px;
-        }
-
-        /* Desktop sidebar collapse */
-
-        body.sidebar-collapsed .left-nav {
-            width: 70px;
-            min-width: 70px;
-            overflow: hidden;
-        }
-
-        /* ===== TABLET ===== */
-
-        @media screen and (max-width: 991px) {
-
-            .left-nav {
-                width: 220px;
-                min-width: 220px;
-            }
-
-            .right-div {
-                padding: 12px;
-            }
-
-        }
-
-        /* ===== MOBILE ===== */
-
-        @media screen and (max-width: 767px) {
-
-            .upper-nav {
-                height: 60px;
-                padding: 8px 12px;
-            }
-
-            .upper-nav img {
-                max-height: 45px;
-            }
-
-            .hero {
-                display: block;
-                width: 100%;
-                min-height: calc(100vh - 60px);
-            }
-
-            .left-nav {
-                position: fixed;
-                top: 60px;
-                left: 0;
-                bottom: 0;
-
-                width: 260px !important;
-                min-width: 260px !important;
-
-                height: calc(100dvh - 60px);
-                z-index: 9999;
-
-                transform: translateX(0);
-                transition: transform 0.3s ease;
-
-                overflow-y: auto;
-            }
-
-            body.sidebar-collapsed .left-nav {
-                transform: translateX(-100%);
-            }
-
-            body.sidebar-collapsed .at,
-            body.sidebar-collapsed .logout {
-                font-size: inherit;
-                padding: 12px 15px;
-            }
-
-            body.sidebar-collapsed .left-nav {
-                overflow-y: auto;
-            }
-
-            .sidebar-toggle {
-                display: block;
-                margin: 10px;
-                position: relative;
-                z-index: 10000;
-            }
-
-            .right-div {
-                display: block;
-                width: 100% !important;
-                min-width: 0;
-                min-height: calc(100dvh - 60px);
-
-                padding: 12px;
-
-                overflow-x: auto;
-                overflow-y: auto;
-            }
-
-            /* Responsive images */
-
-            .right-div img {
-                max-width: 100%;
-                height: auto;
-            }
-
-            /* Responsive forms */
-
-            .right-div input,
-            .right-div select,
-            .right-div textarea {
-                max-width: 100%;
-            }
-
-            /* Responsive tables */
-
-            .right-div table {
-                min-width: 600px;
-            }
-
-        }
-
-        /* Small mobile */
-
-        @media screen and (max-width: 480px) {
-
-            .right-div {
-                padding: 10px;
-            }
-
-            .upper-nav {
-                padding: 8px 10px;
-            }
-
-        }
-    </style>
 </head>
 
 <body>
-
     <div class="main">
-
-        <!-- Upper Navbar -->
         <div class="upper-nav">
             <img src="{% static 'logo.jpeg' %}" alt="Logo">
         </div>
-
         <div class="hero">
-
-            <!-- Sidebar -->
-            <button id="sidebarToggle" class="sidebar-toggle" aria-label="Toggle sidebar">
-                ☰
-            </button>
-
             <div class="left-nav">
-                <div class="left-nav">
+                <button id="sidebarToggle" class="sidebar-toggle" aria-label="Toggle sidebar">
+                    ☰
+                </button>
+                <ul class="ul">
+                    <li class="libtn {% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}">
+                        <a href="{% url 'dashboard' %}" class="at">Dashboard</a>
+                    </li>
 
-                    <button id="sidebarToggle" class="sidebar-toggle" aria-label="Toggle sidebar" aria-expanded="true">
-                        ☰
-                    </button>
+                    <li class="libtn {% if request.resolver_match.url_name == 'upload' %}active{% endif %}">
+                        <a href="{% url 'upload' %}" class="at">Upload</a>
+                    </li>
 
-                    <div class="ul">
-
-                        <li class="libtn {% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}">
-                            <a href="{% url 'dashboard' %}" class="at">Dashboard</a>
-                        </li>
-
-                        <li class="libtn {% if request.resolver_match.url_name == 'upload' %}active{% endif %}">
-                            <a href="{% url 'upload' %}" class="at">Upload</a>
-                        </li>
-
-                        <li class="libtn {% if request.resolver_match.url_name == 'download' %}active{% endif %}">
-                            <a href="{% url 'download' %}" class="at">Download</a>
-                        </li>
-
-                        <li class="libtn {% if request.resolver_match.url_name == 'add_student' %}active{% endif %}">
-                            <a href="{% url 'input' %}" class="at">Add Student</a>
-                        </li>
-
-                        <li class="libtn {% if request.resolver_match.url_name == 'overview' %}active{% endif %}">
-                            <a href="{% url 'overview' %}" class="at">Overview</a>
-                        </li>
-
-                        <li class="libtn {% if request.resolver_match.url_name == 'sample' %}active{% endif %}">
-                            <a href="{% url 'sample' %}" class="at">Sample Template</a>
-                        </li>
-
-                        <li class="libtn {% if request.resolver_match.url_name == 'download' %}active{% endif %}">
-                            <a href="{% url 'courses' %}" class="at">View courses</a>
-                        </li>
-
-                        {% if user.is_authenticated %}
-                        <li>
-                            <a href="{% url 'logout' %}" class="logout">Logout</a>
-                        </li>
-                        {% endif %}
-
-                    </div>
-                </div>
-
-                <!-- Main Content -->
-                <div class="right-div">
-                    {% block content %}
-                    {% endblock content %}
-                </div>
-
+                    <li class="libtn {% if request.resolver_match.url_name == 'download' %}active{% endif %}">
+                        <a href="{% url 'download' %}" class="at">Download</a>
+                    </li>
+                    <li class="libtn {% if request.resolver_match.url_name == 'add_student' %}active{% endif %}">
+                        <a href="{% url 'input' %}" class="at">Add Student</a>
+                    </li>
+                    <li class="libtn {% if request.resolver_match.url_name == 'overview' %}active{% endif %}">
+                        <a href="{% url 'overview' %}" class="at">Overview</a>
+                    </li>
+                    <li class="libtn {% if request.resolver_match.url_name == 'sample' %}active{% endif %}">
+                        <a href="{% url 'sample' %}" class="at">Sample Template</a>
+                    </li>
+                    <li class="libtn {% if request.resolver_match.url_name == 'courses' %}active{% endif %}">
+                        <a href="{% url 'courses' %}" class="at">View courses</a>
+                    </li>
+                    {% if user.is_authenticated %}
+                    <li><a href="{% url 'logout' %}" class="logout">Logout</a></li>
+                    {% endif %}
+                </ul>
+            </div>
+            <div class="sidebar-overlay" id="sidebarOverlay"></div>
+            <div class="right-div">
+                {% block content %}
+                {% endblock content %}
             </div>
         </div>
+    </div>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+        crossorigin="anonymous"></script>
 
-        <!-- Scripts -->
-        <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script>
 
-        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
-        <script>
-            $(document).ready(function () {
+        $(document).ready(function () {
 
-                const body = document.body;
-                const toggle = document.getElementById("sidebarToggle");
+            const body = document.body;
+            const toggle = document.getElementById('sidebarToggle');
+            const overlay = document.getElementById('sidebarOverlay');
 
-                const mobile = window.matchMedia("(max-width: 767px)");
+            const isMobile = () => window.innerWidth <= 768;
 
-                function setSidebar() {
+            function openSidebar() {
+                body.classList.add('mobile-sidebar-open');
+                toggle.innerHTML = '&times;';
+                toggle.setAttribute('aria-expanded', 'true');
+            }
 
-                    let collapsed;
+            function closeSidebar() {
+                body.classList.remove('mobile-sidebar-open');
+                toggle.innerHTML = '☰';
+                toggle.setAttribute('aria-expanded', 'false');
+            }
 
-                    if (mobile.matches) {
-                        collapsed = true;
-                    } else {
-                        collapsed =
-                            localStorage.getItem("sidebarCollapsed") === "true";
-                    }
+            toggle.addEventListener('click', function () {
 
-                    body.classList.toggle("sidebar-collapsed", collapsed);
-
-                    toggle.setAttribute(
-                        "aria-expanded",
-                        String(!collapsed)
-                    );
-                }
-
-                setSidebar();
-
-                toggle.addEventListener("click", function () {
-
+                if (isMobile()) {
+                    body.classList.contains('mobile-sidebar-open')
+                        ? closeSidebar()
+                        : openSidebar();
+                } else {
                     const collapsed =
-                        body.classList.toggle("sidebar-collapsed");
+                        !body.classList.contains('sidebar-collapsed');
 
-                    toggle.setAttribute(
-                        "aria-expanded",
-                        String(!collapsed)
-                    );
-
-                    if (!mobile.matches) {
-                        localStorage.setItem(
-                            "sidebarCollapsed",
-                            collapsed
-                        );
-                    }
-
-                });
-
-                mobile.addEventListener("change", setSidebar);
-
-                $(".libtn").click(function () {
-                    $(".libtn").removeClass("active");
-                    $(this).addClass("active");
-
-                    if (mobile.matches) {
-                        body.classList.add("sidebar-collapsed");
-                    }
-                });
+                    body.classList.toggle('sidebar-collapsed', collapsed);
+                    localStorage.setItem('sidebarCollapsed', collapsed);
+                }
 
             });
 
-        </script>
+            overlay.addEventListener('click', closeSidebar);
 
+            $('.left-nav a').on('click', function () {
+                if (isMobile()) closeSidebar();
+            });
+
+            $(document).on('keydown', function (e) {
+                if (e.key === 'Escape') closeSidebar();
+            });
+
+            if (!isMobile()) {
+                body.classList.toggle(
+                    'sidebar-collapsed',
+                    localStorage.getItem('sidebarCollapsed') === 'true'
+                );
+            }
+
+            $(window).on('resize', function () {
+                if (!isMobile()) {
+                    closeSidebar();
+                    body.classList.toggle(
+                        'sidebar-collapsed',
+                        localStorage.getItem('sidebarCollapsed') === 'true'
+                    );
+                } else {
+                    body.classList.remove('sidebar-collapsed');
+                }
+            });
+
+        });
+
+    </script>
 </body>
 
 </html>

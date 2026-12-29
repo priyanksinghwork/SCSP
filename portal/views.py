@@ -707,7 +707,12 @@ def inputView(request):
             if student.certified and not student.certified_date:
                 student.certified_date = datetime.now().date()
             student.save()
-            return redirect("dashboard")
+            messages.success(
+                request,
+                "Student added successfully!"
+            )
+
+            return redirect("input_student")
     else:
         form = StudentDataForm()
 
